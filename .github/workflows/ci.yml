@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run tests in every sample
+        run: |
+          set -e
+          for compose in */docker-compose.yml; do
+            dir=$(dirname "$compose")
+            echo "::group::$dir"
+            (cd "$dir" && docker compose run --rm tests)
+            echo "::endgroup::"
+          done

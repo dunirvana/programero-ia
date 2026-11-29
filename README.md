@@ -1,0 +1,12 @@
+# programero-ia
+
+Exemplos da série **IA no desenvolvimento com Claude**, do blog [PROGRAMERO](https://programero.blogspot.com). Cada post tem uma pasta com código, testes e Docker; os testes rodam sem chave de API com:
+
+```bash
+cd NN-slug
+docker compose run --rm tests
+```
+
+| Nº | Projeto | Post |
+|----|---------|------|
+| 01 | [token-budget](01-token-budget) | [O que acontece quando você manda um prompt](https://programero.blogspot.com/2026/11/o-que-acontece-quando-voce-manda-um-prompt.html) |

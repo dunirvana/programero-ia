@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ${PROJECT_PATH:-.}:/code:ro
+    command: ["/code"]
+
+  tests:
+    build: .
+    entrypoint: ["pytest", "-q"]
