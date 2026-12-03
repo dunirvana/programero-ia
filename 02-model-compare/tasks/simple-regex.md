@@ -1,0 +1,1 @@
+Write a C# regular expression that validates a Brazilian vehicle plate in both the old format (ABC1234) and the Mercosul format (ABC1D23). Answer with the pattern and three short xUnit test cases. No extra explanation.

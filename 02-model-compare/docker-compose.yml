@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./tasks:/app/tasks:ro
+      - ./answers:/app/answers
+    command: ["tasks/refactor.md"]
+
+  tests:
+    build: .
+    entrypoint: ["pytest", "-q"]
