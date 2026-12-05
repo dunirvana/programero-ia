@@ -2,7 +2,7 @@
 
 Script em Python que percorre uma pasta de código, conta os tokens de cada arquivo com o endpoint de contagem de tokens da Claude API e mostra quanto do projeto cabe na janela de contexto, já descontando uma reserva para instruções, conversa e resposta.
 
-Post: https://programero.blogspot.com/2026/11/o-que-acontece-quando-voce-manda-um-prompt.html
+Post: https://programero.blogspot.com/2026/12/o-que-acontece-quando-voce-manda-um.html
 
 ## Rodando os testes
 
