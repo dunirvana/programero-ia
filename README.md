@@ -11,3 +11,4 @@ docker compose run --rm tests
 |----|---------|------|
 | 01 | [token-budget](01-token-budget) | [O que acontece quando você manda um prompt](https://programero.blogspot.com/2026/12/o-que-acontece-quando-voce-manda-um.html) |
 | 02 | [model-compare](02-model-compare) | [Haiku, Sonnet ou Opus: qual modelo usar em cada tarefa](https://programero.blogspot.com/2026/12/haiku-sonnet-ou-opus-qual-modelo-usar.html) |
+| 03 | [prompt-library](03-prompt-library) | [Prompt de dev não é pergunta de Google](https://programero.blogspot.com/2026/12/prompt-de-dev-nao-e-pergunta-de-google.html) |

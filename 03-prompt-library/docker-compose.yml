@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    volumes:
+      - ./prompts:/app/prompts:ro
+      - ./samples:/app/samples:ro
+    command: ["list"]
+
+  tests:
+    build: .
+    entrypoint: ["pytest", "-q"]
