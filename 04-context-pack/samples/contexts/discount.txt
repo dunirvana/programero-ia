@@ -1,0 +1,4 @@
+# Discount feature: the rule, the model it reads and the service that applies it.
+Orders/DiscountPolicy.cs
+Orders/Order.cs
+Orders/OrderService.cs

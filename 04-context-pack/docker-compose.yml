@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    volumes:
+      - ./samples:/src/samples:ro
+    command:
+      - --root
+      - samples/OrderApi
+      - --task
+      - "@samples/tasks/max-discount.md"
+      - --plan
+      - "@samples/contexts/discount.txt"
+
+  tests:
+    build: .
+    entrypoint: ["dotnet", "test", "--project", "tests/ContextPack.Tests", "-c", "Release"]
