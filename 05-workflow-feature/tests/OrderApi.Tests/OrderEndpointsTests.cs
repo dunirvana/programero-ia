@@ -123,6 +123,23 @@ public sealed class OrderEndpointsTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task Repeated_cancel_returns_200_without_a_second_refund()
+    {
+        var order = await CreateOrderAsync(250m);
+        await PostAsync($"/orders/{order.Id}/pay");
+        var first = await ReadOrderAsync(await CancelAsync(order.Id, "Out of stock"));
+
+        factory.Clock.Now = factory.Clock.Now.AddMinutes(5);
+        var response = await CancelAsync(order.Id, "Clicked twice");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var second = await ReadOrderAsync(response);
+        Assert.Equal(250m, second.RefundAmount);
+        Assert.Equal(first.CancelledAt, second.CancelledAt);
+        Assert.Equal("Out of stock", second.CancellationReason);
+    }
+
+    [Fact]
     public async Task Paying_a_cancelled_order_returns_409()
     {
         var order = await CreateOrderAsync();
