@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+
+  tests:
+    build: .
+    entrypoint: ["dotnet", "test", "--project", "tests/OrderApi.Tests", "-c", "Release"]
