@@ -71,6 +71,71 @@ public sealed class OrderEndpointsTests : IAsyncDisposable
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
 
+    [Fact]
+    public async Task Cancel_paid_order_returns_refund_and_cancellation_data()
+    {
+        var order = await CreateOrderAsync(250m);
+        await PostAsync($"/orders/{order.Id}/pay");
+
+        var response = await CancelAsync(order.Id, "Out of stock");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var cancelled = await ReadOrderAsync(response);
+        Assert.Equal("Cancelled", cancelled.Status);
+        Assert.Equal(250m, cancelled.RefundAmount);
+        Assert.Equal("Out of stock", cancelled.CancellationReason);
+        Assert.Equal(factory.Clock.Now, cancelled.CancelledAt);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("  ")]
+    public async Task Cancel_without_reason_returns_400(string? reason)
+    {
+        var order = await CreateOrderAsync();
+
+        var response = await CancelAsync(order.Id, reason);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Contains("reason", await response.Content.ReadAsStringAsync(Token));
+    }
+
+    [Fact]
+    public async Task Cancel_unknown_order_returns_404()
+    {
+        var response = await CancelAsync(Guid.NewGuid(), "Duplicate order");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Cancel_shipped_order_returns_409_and_keeps_status()
+    {
+        var order = await CreateOrderAsync();
+        await PostAsync($"/orders/{order.Id}/pay");
+        await PostAsync($"/orders/{order.Id}/ship");
+
+        var response = await CancelAsync(order.Id, "Too late");
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var current = await client.GetFromJsonAsync<OrderResponse>($"/orders/{order.Id}", Token);
+        Assert.Equal("Shipped", current!.Status);
+    }
+
+    [Fact]
+    public async Task Paying_a_cancelled_order_returns_409()
+    {
+        var order = await CreateOrderAsync();
+        await CancelAsync(order.Id, "Duplicate order");
+
+        var response = await PostAsync($"/orders/{order.Id}/pay");
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
+    private Task<HttpResponseMessage> CancelAsync(Guid id, string? reason) =>
+        client.PostAsJsonAsync($"/orders/{id}/cancel", new CancelOrderRequest(reason), Token);
+
     private async Task<OrderResponse> CreateOrderAsync(decimal total = 100m)
     {
         var response = await client.PostAsJsonAsync(
