@@ -1,0 +1,4 @@
+services:
+  tests:
+    build: .
+    entrypoint: ["dotnet", "test", "--project", "tests/Billing.Tests", "-c", "Release"]
