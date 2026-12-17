@@ -14,3 +14,4 @@ docker compose run --rm tests
 | 03 | [prompt-library](03-prompt-library) | [Prompt de dev não é pergunta de Google](https://programero.blogspot.com/2026/12/prompt-de-dev-nao-e-pergunta-de-google.html) |
 | 04 | [context-pack](04-context-pack) | [Engenharia de contexto: o que mandar (e o que não mandar) para a IA](https://programero.blogspot.com/2026/12/engenharia-de-contexto-o-que-mandar-para-a-ia.html) |
 | 05 | [workflow-feature](05-workflow-feature) | [Explorar, planejar, implementar, verificar](https://programero.blogspot.com/2026/12/explorar-planejar-implementar-verificar.html) |
+| 06 | [tdd-with-ai](06-tdd-with-ai) | [TDD com IA: testes como contrato do código gerado](https://programero.blogspot.com/2026/12/tdd-com-ia-testes-como-contrato.html) |
